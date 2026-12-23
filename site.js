@@ -100,7 +100,7 @@ const packages = {
     rate: '₹16,000 for one night',
     features: ['Accommodation for two adults', 'Buffet breakfast and dinner', 'All taxes included'],
     note: '₹16,000 for one night for a couple, including breakfast, dinner and all taxes.',
-    images: ['bamboo-loft', 'loft-veranda', 'loft-interior', 'balcony-bath', 'loft-bedroom', 'loft-lounge', 'bamboo-grove', 'loft-suite', 'bamboo-bathroom', 'forest-bath', 'bamboo-basin', 'loft-shower', 'loft-entrance', 'thatched-roof'],
+    images: ['bamboo-grove', 'bamboo-loft', 'loft-veranda', 'loft-interior', 'balcony-bath', 'loft-bedroom', 'loft-lounge', 'loft-suite', 'bamboo-bathroom', 'forest-bath', 'bamboo-basin', 'loft-shower', 'loft-entrance', 'thatched-roof'],
   },
   villa: {
     title: 'Premium Studio Villa',
