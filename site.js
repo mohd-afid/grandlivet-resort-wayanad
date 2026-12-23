@@ -95,6 +95,7 @@ showPlaybackState();
 const packages = {
   loft: {
     title: 'Thalir Bamboo Loft',
+    imageFolder: 'thalir-bamboo-loft',
     description: 'South India’s first fully handcrafted bamboo villa, exclusively for couples. A curved bamboo roof shelters a private veranda, an outdoor bathtub and a hammock among the palms.',
     rate: '₹16,000 for one night',
     features: ['Accommodation for two adults', 'Buffet breakfast and dinner', 'All taxes included'],
@@ -103,6 +104,7 @@ const packages = {
   },
   villa: {
     title: 'Premium Studio Villa',
+    imageFolder: 'premium-studio-villa',
     description: 'One of four private villas set along the hillside. Step out onto your own balcony for a quiet morning overlooking the mountains.',
     rate: 'Included in your stay',
     features: ['King-size bed and air conditioning', 'Private mountain-view balcony', 'Complimentary buffet breakfast'],
@@ -111,6 +113,7 @@ const packages = {
   },
   suite: {
     title: 'Premium Suite Room',
+    imageFolder: 'premium-suite-room',
     description: 'Each of the four suites has a king-size bed and full-height glass doors opening onto a private balcony with views of the forest and mountains.',
     rate: 'Included in your stay',
     features: ['Premium air-conditioned room', 'Private mountain-view balcony', 'Complimentary buffet breakfast'],
@@ -135,9 +138,11 @@ const videos = ['grandlivet', 'thalir', 'monsoon'];
 const gallery = [...packages.loft.images, 'thalir', 'infinity-pool', 'hillside', ...packages.villa.images,
   'grandlivet', ...packages.suite.images, 'restaurant', 'carrom', 'welcome-drink', 'forest-hammock', 'mountain-view', 'monsoon'];
 
-function caption(key) {
-  if (captions[key]) return captions[key];
-  return Object.values(packages).find(room => room.images?.includes(key)).title;
+function setPhoto(img, key) {
+  const room = Object.values(packages).find(room => room.images?.includes(key));
+  const folder = room?.imageFolder ?? 'common';
+  img.src = `assets/images/${folder}/${key}.webp`;
+  img.alt = captions[key] ?? room?.title ?? 'GrandLivet Resort';
 }
 
 const roomDialog = document.querySelector('.room-dialog');
@@ -207,19 +212,17 @@ const viewer = createCarousel(lightbox, (key, count) => {
     video.src = 'assets/videos/' + key + '.mp4';
     video.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
   } else {
-    fullPhoto.src = 'assets/images/' + key + '.webp';
-    fullPhoto.alt = caption(key);
+    setPhoto(fullPhoto, key);
   }
-  lightbox.querySelector('figcaption').textContent = caption(key) + '  ·  ' + count;
+  const caption = isFilm ? captions[key] : fullPhoto.alt;
+  lightbox.querySelector('figcaption').textContent = caption + '  ·  ' + count;
 });
 
 document.querySelectorAll('[data-media]').forEach(button => {
   button.addEventListener('click', () => viewer.open(gallery, button.dataset.media));
 });
 const roomPhotos = createCarousel(roomDialog, (key, count) => {
-  const img = roomDialog.querySelector('.room-photo img');
-  img.src = 'assets/images/' + key + '.webp';
-  img.alt = caption(key);
+  setPhoto(roomDialog.querySelector('.room-photo img'), key);
   roomDialog.querySelector('.photo-controls span').textContent = count;
 });
 roomDialog.querySelector('.room-photo').addEventListener('click', () => roomPhotos.expand());
