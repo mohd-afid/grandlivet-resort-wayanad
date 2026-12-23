@@ -183,7 +183,7 @@ h1 {font-size: clamp(44px, 3.85vw, 54px); line-height: 1.57; letter-spacing: .01
   aspect-ratio: 4/3; cursor: zoom-in;
 }
 .gallery-grid button.tall {aspect-ratio: 4/5}
-.gallery-grid button[data-media="forest-bath"] img {object-position: 50% 75%}
+.gallery-grid button[data-media="spa"] img {object-position: 50% 75%}
 .gallery-grid button:hover img, .room-photo:hover img {transform: scale(1.045)}
 .gallery-grid button.film {cursor: pointer}
 .film::after {background: linear-gradient(#080f0800 56%, #030d03a6)}

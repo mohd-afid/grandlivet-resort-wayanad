@@ -23,7 +23,7 @@ function showMenu(open) {
 }
 
 updateHeader();
-window.addEventListener('scroll', updateHeader, {passive: true});
+window.addEventListener('scroll', updateHeader, { passive: true });
 window.addEventListener('resize', () => {
   if (window.innerWidth > 767) showMenu(false);
   updateHeader();
@@ -130,18 +130,19 @@ const captions = {
   'restaurant': 'GrandLivet restaurant', 'forest-hammock': 'Forest hammock at dusk',
   'carrom': 'A game of carrom', 'hillside': 'The resort hillside', 'welcome-drink': 'Welcome drink',
   'loft-veranda': 'The veranda at Thalir', 'balcony-bath': 'Thalir’s outdoor bath',
-  'infinity-pool': 'The infinity pool', 'mountain-view': 'The hills of Wayanad',
+  'infinity-pool': 'The infinity pool', 'spa': 'Spa room at GrandLivet', 'mountain-view': 'The hills of Wayanad',
   'grandlivet': 'A tour of GrandLivet Resort', 'thalir': 'Inside Thalir Bamboo Loft',
   'monsoon': 'Monsoon in Wayanad',
 };
 const videos = ['grandlivet', 'thalir', 'monsoon'];
-const gallery = [...packages.loft.images, 'thalir', 'infinity-pool', 'hillside', ...packages.villa.images,
+const gallery = [...packages.loft.images, 'thalir', 'infinity-pool', 'spa', 'hillside', ...packages.villa.images,
   'grandlivet', ...packages.suite.images, 'restaurant', 'carrom', 'welcome-drink', 'forest-hammock', 'mountain-view', 'monsoon'];
 
 function setPhoto(img, key) {
   const room = Object.values(packages).find(room => room.images?.includes(key));
   const folder = room?.imageFolder ?? 'common';
-  img.src = `assets/images/${folder}/${key}.webp`;
+  const ext = key === 'spa' ? 'png' : 'webp';
+  img.src = `assets/images/${folder}/${key}.${ext}`;
   img.alt = captions[key] ?? room?.title ?? 'GrandLivet Resort';
 }
 
@@ -174,7 +175,7 @@ function createCarousel(dialog, render) {
   let touch;
   dialog.addEventListener('touchstart', event => {
     touch = event.touches.length === 1 && event.target.matches('img') ? event.touches[0] : null;
-  }, {passive: true});
+  }, { passive: true });
   dialog.addEventListener('touchend', event => {
     if (!touch) return;
     const dx = event.changedTouches[0].clientX - touch.clientX;
@@ -210,7 +211,7 @@ const viewer = createCarousel(lightbox, (key, count) => {
   video.hidden = !isFilm;
   if (isFilm) {
     video.src = 'assets/videos/' + key + '.mp4';
-    video.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+    video.play().catch(() => { }); // Native controls remain available if autoplay is blocked.
   } else {
     setPhoto(fullPhoto, key);
   }
@@ -255,7 +256,7 @@ panels.forEach(panel => {
 
 // A reservation request is confirmed by the resort after the guest sends it.
 const form = document.querySelector('#enquiry');
-const {stay, guests, arrival, departure} = form.elements;
+const { stay, guests, arrival, departure } = form.elements;
 const indiaDate = new Intl.DateTimeFormat('en-IN', {
   timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
 });
@@ -270,7 +271,7 @@ function updateStay() {
 }
 
 function updateDates() {
-  const today = Object.fromEntries(indiaDate.formatToParts(new Date()).map(({type, value}) => [type, value]));
+  const today = Object.fromEntries(indiaDate.formatToParts(new Date()).map(({ type, value }) => [type, value]));
   arrival.min = [today.year, today.month, today.day].join('-');
   const firstNight = arrival.value >= arrival.min ? arrival.value : arrival.min;
   const nextDay = new Date(firstNight + 'T00:00:00Z');
